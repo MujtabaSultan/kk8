@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KCNA Interactive MCQ Prep Guide (360+ Exam-Style Questions)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">☸</div>
+        <div>
+          <h1>KCNA Interactive MCQ Guide</h1>
+          <p class="subtitle">Kubernetes &amp; Cloud Native Associate • Official Curriculum Aligned</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="stat-pill" id="global-progress-pill">0 / 360 Answered</div>
+        <button class="btn btn-ghost" id="btn-theme-toggle" title="Toggle Dark/Light Theme">🌙 Theme</button>
+        <button class="btn btn-ghost" id="btn-reset-progress" title="Reset saved progress">↺ Reset</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-view="dashboard" role="tab">📊 Dashboard</button>
+      <button class="nav-tab" data-view="practice" role="tab">🎯 Practice Mode</button>
+      <button class="nav-tab" data-view="exam" role="tab">⏱️ Exam Simulator (60 Q / 90m)</button>
+      <button class="nav-tab" data-view="bank" role="tab">📚 Question Bank &amp; Search</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- DASHBOARD VIEW -->
+      <section id="view-dashboard" class="view active">
+        <div class="hero-card">
+          <div>
+            <h2>Master the CNCF KCNA Certification</h2>
+            <p>
+              This interactive prep guide features <strong id="total-q-count">360</strong> curated multiple-choice questions
+              weighted to match the official CNCF KCNA exam blueprint (Passing score: <strong>75%</strong>, 60 questions in 90 minutes).
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="dash-start-practice">Start Practice Session</button>
+              <button class="btn btn-secondary" id="dash-start-exam">Launch 90-Min Mock Exam</button>
+              <button class="btn btn-ghost" id="dash-review-missed">Review Missed (<span id="missed-count">0</span>)</button>
+              <button class="btn btn-ghost" id="dash-review-flagged">Bookmarked (<span id="flagged-count">0</span>)</button>
+            </div>
+          </div>
+          <div class="readiness-box">
+            <div class="readiness-score" id="overall-accuracy">--%</div>
+            <div class="readiness-label">Overall Accuracy</div>
+            <div class="readiness-sub" id="overall-answered-sub">0 questions attempted</div>
+          </div>
+        </div>
+
+        <h3 class="section-title">Official KCNA Curriculum Domains</h3>
+        <div class="domain-grid" id="domain-cards"></div>
+
+        <div class="info-banner">
+          <strong>Keyboard Shortcuts in Quiz:</strong>
+          <span><code>1</code>–<code>4</code> or <code>A</code>–<code>D</code> Select Answer</span> •
+          <span><code>N</code> / <code>→</code> Next Question</span> •
+          <span><code>P</code> / <code>←</code> Previous</span> •
+          <span><code>F</code> Flag / Bookmark</span>
+        </div>
+      </section>
+
+      <!-- PRACTICE SETUP & QUIZ VIEW -->
+      <section id="view-practice" class="view">
+        <div class="setup-panel" id="practice-setup">
+          <h2>Configure Practice Session</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="filter-domain">Domain</label>
+              <select id="filter-domain">
+                <option value="all">All Domains (360 Qs)</option>
+                <option value="Kubernetes Fundamentals">Kubernetes Fundamentals (44%)</option>
+                <option value="Container Orchestration">Container Orchestration (28%)</option>
+                <option value="Cloud Native Application Delivery">Cloud Native Application Delivery (16%)</option>
+                <option value="Cloud Native Architecture">Cloud Native Architecture (12%)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="filter-topic">Subtopic</label>
+              <select id="filter-topic">
+                <option value="all">All Subtopics</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="filter-difficulty">Difficulty</label>
+              <select id="filter-difficulty">
+                <option value="all">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="filter-status">Question Filter</label>
+              <select id="filter-status">
+                <option value="all">All Matching Questions</option>
+                <option value="unanswered">Unanswered Only</option>
+                <option value="missed">Previously Missed Only</option>
+                <option value="flagged">Bookmarked Only</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="practice-count">Session Size</label>
+              <select id="practice-count">
+                <option value="10">10 Questions</option>
+                <option value="20" selected>20 Questions</option>
+                <option value="40">40 Questions</option>
+                <option value="60">60 Questions</option>
+                <option value="all">All Matching</option>
+              </select>
+            </div>
+            <div class="form-group checkbox-group">
+              <label><input type="checkbox" id="practice-shuffle" checked /> Shuffle Questions</label>
+            </div>
+          </div>
+          <div class="setup-footer">
+            <span class="match-count" id="practice-match-count">Matching questions: 360</span>
+            <button class="btn btn-primary" id="btn-begin-practice">Begin Practice</button>
+          </div>
+        </div>
+
+        <!-- Active Quiz Runner (shared for Practice & Exam) -->
+        <div class="quiz-container hidden" id="quiz-runner">
+          <div class="quiz-header">
+            <div class="quiz-meta">
+              <span class="badge badge-mode" id="quiz-mode-badge">Practice Mode</span>
+              <span class="badge badge-domain" id="quiz-domain-badge">Domain</span>
+              <span class="badge badge-topic" id="quiz-topic-badge">Topic</span>
+              <span class="badge badge-diff" id="quiz-diff-badge">Medium</span>
+            </div>
+            <div class="quiz-controls-top">
+              <div class="timer-display hidden" id="exam-timer">90:00</div>
+              <button class="btn btn-ghost btn-sm" id="btn-flag-question">☆ Bookmark</button>
+              <button class="btn btn-ghost btn-sm" id="btn-toggle-nav">Grid</button>
+              <button class="btn btn-danger btn-sm" id="btn-finish-session">Finish</button>
+            </div>
+          </div>
+
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="quiz-progress-fill"></div>
+          </div>
+          <div class="progress-label">
+            <span id="quiz-q-counter">Question 1 of 20</span>
+            <span id="quiz-score-live">Score: 0 / 0</span>
+          </div>
+
+          <div class="quiz-body-layout">
+            <div class="question-card">
+              <h3 class="question-text" id="question-text">Loading question...</h3>
+              <div class="options-list" id="options-list"></div>
+
+              <div class="explanation-box hidden" id="explanation-box">
+                <div class="explanation-header" id="explanation-status"></div>
+                <p id="explanation-text"></p>
+                <div class="explanation-ref" id="explanation-ref"></div>
+              </div>
+
+              <div class="question-footer">
+                <button class="btn btn-ghost" id="btn-prev-q">← Previous</button>
+                <button class="btn btn-primary" id="btn-next-q">Next →</button>
+              </div>
+            </div>
+
+            <aside class="question-nav-panel hidden" id="question-nav-panel">
+              <h4>Question Navigator</h4>
+              <div class="nav-grid" id="question-nav-grid"></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Session Results Summary -->
+        <div class="results-panel hidden" id="quiz-results">
+          <div class="results-header">
+            <div class="results-score-circle" id="results-pct">0%</div>
+            <div>
+              <h2 id="results-verdict">Session Complete</h2>
+              <p id="results-summary-text"></p>
+            </div>
+          </div>
+          <div class="results-breakdown" id="results-domain-breakdown"></div>
+          <div class="results-actions">
+            <button class="btn btn-primary" id="btn-review-session-missed">Review Incorrect Answers</button>
+            <button class="btn btn-secondary" id="btn-new-session">New Session</button>
+          </div>
+          <div class="results-review-list" id="results-review-list"></div>
+        </div>
+      </section>
+
+      <!-- EXAM SIMULATOR VIEW -->
+      <section id="view-exam" class="view">
+        <div class="hero-card">
+          <div>
+            <h2>KCNA Official Exam Simulator</h2>
+            <p>
+              Simulates the real CNCF KCNA exam conditions: <strong>60 weighted random questions</strong> across all 4 domains
+              (44% Fundamentals, 28% Orchestration, 16% App Delivery, 12% Architecture), <strong>90-minute timer</strong>,
+              no immediate answer reveal until submission, and a <strong>75% passing threshold</strong> (45/60).
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="btn-launch-exam">Start 60-Question Mock Exam</button>
+            </div>
+          </div>
+        </div>
+        <div class="exam-history-card">
+          <h3>Past Mock Exam Attempts</h3>
+          <div id="exam-history-list" class="history-list">No mock exams completed yet.</div>
+        </div>
+      </section>
+
+      <!-- QUESTION BANK BROWSER VIEW -->
+      <section id="view-bank" class="view">
+        <div class="bank-toolbar">
+          <input type="search" id="bank-search" placeholder="Search questions, concepts, commands (e.g. etcd, Ingress, CSI, RBAC, Argo CD)..." />
+          <select id="bank-domain-filter">
+            <option value="all">All Domains</option>
+            <option value="Kubernetes Fundamentals">Kubernetes Fundamentals</option>
+            <option value="Container Orchestration">Container Orchestration</option>
+            <option value="Cloud Native Application Delivery">Cloud Native Application Delivery</option>
+            <option value="Cloud Native Architecture">Cloud Native Architecture</option>
+          </select>
+          <button class="btn btn-ghost" id="btn-toggle-all-answers">Show/Hide Answers</button>
+        </div>
+        <div class="bank-count" id="bank-count">Showing 360 questions</div>
+        <div class="bank-list" id="bank-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Question Bank Modules -->
+  <script>
+    window.KCNA_QUESTIONS = [];
+  </script>
+  <script src="data/domain1_part1.js"></script>
+  <script src="data/domain1_part2.js"></script>
+  <script src="data/domain2.js"></script>
+  <script src="data/domain3.js"></script>
+  <script src="data/domain4.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

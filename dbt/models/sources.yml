@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: customers
+      - name: products
+      - name: inventory
+      - name: orders
+      - name: order_items
+      - name: supplier_restocks
+      - name: returns
+      - name: shipments
+      - name: exchange_rates
+
+  - name: silver_masked
+    schema: silver
+    tables:
+      - name: customers_masked
+      - name: returns_masked

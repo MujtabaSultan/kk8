@@ -1,0 +1,18 @@
+name: "lakehouse"
+version: "1.0.0"
+config-version: 2
+
+profile: "lakehouse"
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+
+models:
+  lakehouse:
+    silver:
+      +schema: silver
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table

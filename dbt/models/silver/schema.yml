@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_products
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+      - name: sku
+        tests: [unique, not_null]
+
+  - name: stg_orders
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ["pending", "paid", "shipped", "cancelled"]
+
+  - name: stg_order_items
+    columns:
+      - name: item_id
+        tests: [unique, not_null]
+
+  - name: stg_shipments
+    columns:
+      - name: tracking_id
+        tests: [unique, not_null]

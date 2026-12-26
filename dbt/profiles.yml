@@ -1,0 +1,12 @@
+lakehouse:
+  target: prod
+  outputs:
+    prod:
+      type: trino
+      method: none
+      user: dbt
+      host: trino.serving.svc.cluster.local
+      port: 8080
+      catalog: iceberg
+      schema: silver
+      threads: 2

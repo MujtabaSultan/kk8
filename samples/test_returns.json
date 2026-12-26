@@ -1,0 +1,3 @@
+{"return_id":"ret-demo-1","order_id":1,"reason":"Broken item, email me at alice@example.com","refund_amount":29.99,"reported_at":"2026-12-26T18:26:00Z"}
+{"return_id":"ret-demo-cc","order_id":2,"reason":"Refund to card 4111111111111111 please","refund_amount":45.00,"reported_at":"2026-12-26T18:26:00Z"}
+{not valid json
